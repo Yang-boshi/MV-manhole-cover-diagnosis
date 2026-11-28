@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mv-manhole"
+version = "0.1.0"
+description = "Asset-level multi-view UAV manhole cover inspection and GNSS-assisted georeferencing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "scikit-learn>=1.3.0",
+    "opencv-python>=4.8.0",
+    "Pillow>=10.0.0",
+    "PyYAML>=6.0",
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "transformers>=4.40.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.scripts]
+mv-manhole = "run_pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mv_manhole*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

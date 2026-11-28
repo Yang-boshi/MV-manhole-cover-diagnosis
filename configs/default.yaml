@@ -1,0 +1,68 @@
+input_dir: ""
+output_dir: ""
+window_size: 4
+stride: 2
+pipeline_depth: 2
+detect_queue_maxsize: 4
+pi3_queue_maxsize: 4
+diag_queue_maxsize: 8
+gpu_overlap: false
+low_vram: "auto"
+low_vram_chunk_windows: 4
+prefetch_images: true
+skip_done: false
+save_intermediate: true
+save_rois: true
+save_annotated: true
+cached_detections_dir: ""
+
+detect:
+  prompt: "manhole cover"
+  tile_size: 1200
+  overlap: 0.4
+  per_tile_thresh: 0.3
+  final_thresh: 0.6
+  cross_tile_min: 2
+  high_score_thresh: 0.8
+  merge_dist: 100.0
+  ckpt_path: ""
+  count_anything_dir: ""
+  device: "cuda"
+  sliding: true
+  save_vis: false
+
+pi3:
+  max_size: 720
+  ckpt_path: ""
+  pi3_dir: ""
+  device: "cuda"
+
+assoc:
+  eps: 0.04
+  min_samples: 2
+  min_views_keep: 2
+  cross_window_px_thresh: 10.0
+  roi_padding: 20
+  roi_max_side: 0
+  use_center_weight: true
+  fx: 6718.63
+  fy: 6718.63
+  cx: 3101.86
+  cy: 2087.80
+
+georef:
+  gps_path: ""
+  ground_z_offset: null
+
+diagnosis:
+  backbone: "dinov3"
+  num_classes: 4
+  app_dim: 256
+  use_app_consistency: true
+  mode: "multi"
+  pooling: "attention"
+  checkpoint_path: "weights/diagnosis/dinov3_best_model.pt"
+  dinov3_dir: ""
+  device: "cuda"
+  confidence_threshold: 0.0
+  dropout: 0.2

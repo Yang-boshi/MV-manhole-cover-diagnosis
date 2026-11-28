@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data, checkpoints, and outputs
+data/
+output/
+outputs/
+test_output/
+checkpoints/
+weight/
+weights/
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.csv
+*.jsonl
+*.geojson
+!configs/*.yaml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
